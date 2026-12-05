@@ -4,10 +4,10 @@
    모바일 전용 플로팅 목차 (나무위키 스타일)
    ==================================================== */
 @media all and (max-width: 800px) {
-/* 1. 사이드바 투명 레이어 (전체 화면 100vh 대신 위치 제한 해제) */
+  /* 1. 사이드바 투명 레이어 (전체 화면 100vh 대신 위치 제한 해제) */
   body #quartz-root #quartz-body .right.sidebar {
     display: block !important;
-    position: static !important; /* 고정 높이 100vh 제거 */
+    position: static !important;
     pointer-events: none !important; 
     z-index: 99999 !important;
     background: transparent !important;
@@ -19,17 +19,14 @@
     display: none !important; 
   }
 
-  /* 2. 목차 컨테이너 (absolute 대신 fixed로 브라우저 하단에 절대 고정) */
+  /* 2. 목차 컨테이너 (브라우저 하단에 절대 고정) */
   body #quartz-root #quartz-body .right.sidebar .toc {
     display: flex !important;
     flex-direction: column-reverse !important;
     align-items: flex-end !important;
     gap: 15px !important; 
-    
-    /* absolute -> fixed 로 변경하여 주소창 변화에도 위치 고정 */
     position: fixed !important; 
     bottom: 25px !important; right: 20px !important;
-    
     pointer-events: auto !important; 
     margin: 0 !important; padding: 0 !important;
     width: auto !important;
@@ -38,27 +35,22 @@
     border: none !important;
   }
   
-/* 3. 목차 플로팅 버튼 (이 부분만 수정하여 투명도/블러 조절) */
-body #quartz-root #quartz-body .right.sidebar .toc button.toc-header {
-  position: relative !important;
-  z-index: 10 !important;
-  width: 48px !important; height: 48px !important; 
-  flex-shrink: 0 !important; 
-  border-radius: 8px !important; 
-  
-  /* 블러(blur) 제거하고 단순 반투명 화이트만 적용 */
-  background: rgba(255, 255, 255, 0.4) !important; 
-  
-  border: 1px solid rgba(220, 220, 220, 0.8) !important; 
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important; 
-  
-  outline: none !important; 
-  -webkit-tap-highlight-color: transparent !important; 
-  
-  display: flex !important; align-items: center !important; justify-content: center !important;
-  padding: 0 !important; margin: 0 !important;
-  cursor: pointer !important;
-}
+  /* 3. 목차 플로팅 버튼 */
+  body #quartz-root #quartz-body .right.sidebar .toc button.toc-header {
+    position: relative !important;
+    z-index: 10 !important;
+    width: 48px !important; height: 48px !important; 
+    flex-shrink: 0 !important; 
+    border-radius: 8px !important; 
+    background: rgba(255, 255, 255, 0.4) !important; 
+    border: 1px solid rgba(220, 220, 220, 0.8) !important; 
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important; 
+    outline: none !important; 
+    -webkit-tap-highlight-color: transparent !important; 
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    padding: 0 !important; margin: 0 !important;
+    cursor: pointer !important;
+  }
   
   body #quartz-root #quartz-body .right.sidebar .toc button.toc-header h3, 
   body #quartz-root #quartz-body .right.sidebar .toc button.toc-header svg { 
@@ -76,21 +68,43 @@ body #quartz-root #quartz-body .right.sidebar .toc button.toc-header {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 6h13v2H8V6zm0 5h13v2H8v-2zm0 5h13v2H8v-2zM3 6.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zm0 5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zm0 5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0z'/%3E%3C/svg%3E") no-repeat center / contain !important;
   }
 
-  /* 4. 팝업 창 */
+  /* 4. 팝업 창 (글자 길이에 맞춰 너비 조절) */
   body #quartz-root #quartz-body .right.sidebar .toc ul.toc-content {
     display: none !important;
-    width: 260px !important;
+    width: max-content !important;
+    min-width: 140px !important;
+    max-width: 75vw !important;
     max-height: 60vh !important;
     background: var(--light) !important;
     border: 1px solid var(--lightgray) !important;
     border-radius: 10px !important;
-    padding: 15px !important; margin: 0 !important;
+    padding: 10px !important;
+    margin: 0 !important;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
     overflow-y: auto !important;
     list-style: none !important;
     position: relative !important;
     z-index: 20 !important;
     opacity: 1 !important; visibility: visible !important;
+  }
+
+  /* 4-1. 목차 항목 터치 영역 확장 */
+  body #quartz-root #quartz-body .right.sidebar .toc ul.toc-content li {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body #quartz-root #quartz-body .right.sidebar .toc ul.toc-content li a {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px 15px !important;
+    box-sizing: border-box !important;
+    border-radius: 6px !important;
+  }
+
+  body #quartz-root #quartz-body .right.sidebar .toc ul.toc-content li a:hover,
+  body #quartz-root #quartz-body .right.sidebar .toc ul.toc-content li a:active {
+    background-color: rgba(0, 0, 0, 0.05) !important;
   }
 
   /* 5. 버튼 터치 시 팝업 열기 */
@@ -108,7 +122,7 @@ body #quartz-root #quartz-body .right.sidebar .toc button.toc-header {
     cursor: default !important;
   }
 
-/* 7. 야간 모드 전용 스타일 (미디어 쿼리 안쪽으로 이동 + 선택자 보강) */
+  /* 7. 야간 모드 전용 스타일 */
   body.theme-dark #quartz-root #quartz-body .right.sidebar .toc button.toc-header {
     background: rgba(34, 34, 34, 0.4) !important; 
     border: 1px solid rgba(255, 255, 255, 0.2) !important; 
@@ -118,5 +132,9 @@ body #quartz-root #quartz-body .right.sidebar .toc button.toc-header {
   body.theme-dark #quartz-root #quartz-body .right.sidebar .toc button.toc-header::before {
     background-color: #ffffff !important; 
   }
-}
 
+  body.theme-dark #quartz-root #quartz-body .right.sidebar .toc ul.toc-content li a:hover,
+  body.theme-dark #quartz-root #quartz-body .right.sidebar .toc ul.toc-content li a:active {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+}
