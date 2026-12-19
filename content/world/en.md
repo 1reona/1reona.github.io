@@ -71,25 +71,25 @@ World 5: Valley of Bowser
 
 World 6A: Fire Sea Isles
 
-6-★ Lemmy's Leaning Tower
+6-1 Lemmy's Leaning Tower
 
-6-1 SMB 35 The Lost Level
+6-2 SMB 35 The Lost Level
 
-6-2 Charvaargh Zone Pink Coins
+6-3 Charvaargh Zone Pink Coins
 
-6-3 Get the Dry Bones Shell
+6-4 Get the Dry Bones Shell
 
 6-M Bowser Jr's Airship Armada
 
 World 6B: Fire Sea Empire of Bowser
 
-6-4 Boing! Spike Ball Fortress
+6-5 Boing! Spike Ball Fortress
 
-6-5 Koopa Troop Tank Company
+6-6 Koopa Troop Tank Company
 
-6-6 Surging Lava Lake
+6-7 Surging Lava Lake
 
-6-7 Bowser's Perfect Castle
+6-8 Bowser's Perfect Castle
 
 6-F Presence of the King
 
